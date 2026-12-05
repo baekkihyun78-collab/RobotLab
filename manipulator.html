@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6축 로봇 매니퓰레이터 시뮬레이션 · RoboLab</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-page="manipulator">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-hero" style="padding: 36px 0 24px;">
+      <div class="container">
+        <span class="eyebrow">Simulation 01</span>
+        <h1>6축 로봇 매니퓰레이터</h1>
+        <p>UR5와 같은 치수의 DH 파라미터로 만든 6자유도 수직 다관절 로봇팔입니다. <b>순기구학</b> 모드에서는 관절 각도를 직접 움직이고, <b>역기구학</b> 모드에서는 목표 자세를 정하면 감쇠 최소제곱(DLS) 알고리즘이 관절 각도를 계산합니다.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="sim-layout">
+        <div class="sim-view" id="view">
+          <div class="sim-overlay" id="overlay">로딩 중…</div>
+        </div>
+
+        <aside class="sim-panel">
+          <div class="panel-box">
+            <div class="tabs">
+              <button class="btn primary" id="tab-fk">순기구학 (FK)</button>
+              <button class="btn" id="tab-ik">역기구학 (IK)</button>
+            </div>
+          </div>
+
+          <div class="panel-box" id="fk-box">
+            <h3>관절 각도 (deg)</h3>
+            <div id="joint-sliders"></div>
+          </div>
+
+          <div class="panel-box hidden" id="ik-box">
+            <h3>목표 자세</h3>
+            <div id="target-sliders"></div>
+            <p class="note" style="margin: 8px 0 0;">3D 화면에서 화살표 핸들을 끌어 목표 위치를 옮길 수도 있습니다.</p>
+          </div>
+
+          <div class="panel-box">
+            <div class="btn-row" style="margin-top: 0;">
+              <button class="btn" id="btn-home">홈 자세</button>
+              <button class="btn" id="btn-demo">▶ 원 궤적 데모</button>
+              <button class="btn" id="btn-random">랜덤 자세</button>
+              <button class="btn" id="btn-trail">궤적 지우기</button>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h3>말단(End-effector) 상태</h3>
+            <pre class="readout" id="readout"></pre>
+          </div>
+        </aside>
+      </div>
+
+      <section style="padding-top: 0;">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>DH 파라미터 (표준 규약)</h3>
+            <div class="table-wrap">
+              <table class="simple" style="font-size: 0.85rem;">
+                <thead><tr><th>i</th><th>d (m)</th><th>a (m)</th><th>α (rad)</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>0.0892</td><td>0</td><td>π/2</td></tr>
+                  <tr><td>2</td><td>0</td><td>−0.425</td><td>0</td></tr>
+                  <tr><td>3</td><td>0</td><td>−0.3923</td><td>0</td></tr>
+                  <tr><td>4</td><td>0.1092</td><td>0</td><td>π/2</td></tr>
+                  <tr><td>5</td><td>0.0947</td><td>0</td><td>−π/2</td></tr>
+                  <tr><td>6</td><td>0.0823</td><td>0</td><td>0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>알고리즘 설명</h3>
+            <p><b>FK</b>: T = T₁T₂…T₆, 각 Tᵢ = Rz(θᵢ)Tz(dᵢ)Tx(aᵢ)Rx(αᵢ)</p>
+            <p style="margin-top: 8px;"><b>IK</b>: 위치·자세 오차 e(6×1)와 기하학적 자코비안 J로 Δq = Jᵀ(JJᵀ + λ²I)⁻¹e 를 반복합니다. λ(감쇠 계수) 덕분에 특이점 근처에서도 관절이 튀지 않습니다.</p>
+            <p style="margin-top: 8px;"><b>조작성 지수</b> w = √det(JJᵀ): 0에 가까우면 특이점 근처라 특정 방향으로 움직이기 어렵다는 뜻입니다.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/site.js"></script>
+  <script type="module" src="assets/manipulator.js"></script>
+</body>
+</html>

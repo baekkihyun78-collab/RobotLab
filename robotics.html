@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로봇공학 개요 · RoboLab</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="robotics">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Robotics 101</span>
+        <h1>로봇공학 개요</h1>
+        <p>로봇공학은 기계공학, 전기·전자공학, 컴퓨터공학, 제어공학, 인공지능이 만나는 융합 학문입니다. 이 페이지에서는 로봇을 이해하는 데 필요한 핵심 개념을 순서대로 정리했습니다.</p>
+        <nav class="toc">
+          <a href="#definition">정의</a>
+          <a href="#history">역사</a>
+          <a href="#components">구성 요소</a>
+          <a href="#types">로봇의 분류</a>
+          <a href="#kinematics">기구학</a>
+          <a href="#dynamics">동역학</a>
+          <a href="#control">제어</a>
+          <a href="#perception">인지·계획</a>
+          <a href="#ai">AI와 로봇</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="article">
+      <section id="definition">
+        <div class="container">
+          <h2>1. 로봇이란?</h2>
+          <p>로봇은 <b>감지(Sense) → 판단(Think) → 행동(Act)</b>의 순환을 스스로 수행하는 기계 시스템입니다. 센서로 주변 환경과 자기 상태를 측정하고, 제어기가 다음 행동을 결정하고, 액추에이터가 실제 힘과 움직임을 만들어 냅니다.</p>
+          <p>‘로봇(robot)’이라는 단어는 1920년 체코 작가 카렐 차페크의 희곡 <i>R.U.R.(Rossum’s Universal Robots)</i>에서 처음 쓰였습니다. 강제 노동을 뜻하는 체코어 ‘robota’에서 유래했습니다.</p>
+        </div>
+      </section>
+
+      <section id="history">
+        <div class="container">
+          <h2>2. 주요 역사</h2>
+          <ul class="timeline">
+            <li><b>1920</b>카렐 차페크의 희곡 『R.U.R.』에서 ‘로봇’이라는 단어 등장</li>
+            <li><b>1961</b>최초의 산업용 로봇 Unimate가 GM 공장에 설치되어 다이캐스팅 작업 수행</li>
+            <li><b>1966–72</b>SRI의 Shakey: 인지·계획·행동을 통합한 최초의 이동 로봇 중 하나</li>
+            <li><b>1973</b>와세다 대학의 WABOT-1: 최초의 실물 크기 휴머노이드 로봇</li>
+            <li><b>1978</b>SCARA형 로봇과 PUMA 로봇팔 등장, 조립 자동화 확산</li>
+            <li><b>2000</b>Honda ASIMO 공개, 수술 로봇 da Vinci 미국 FDA 승인</li>
+            <li><b>2007–2010</b>로봇 운영체제 ROS 개발 시작, 오픈소스 로봇 생태계 형성</li>
+            <li><b>2013–2015</b>DARPA Robotics Challenge로 재난 대응 휴머노이드 연구 가속</li>
+            <li><b>2020년대</b>강화학습 기반 보행 제어, 대규모 데이터와 파운데이션 모델을 활용한 범용 로봇 연구 본격화</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="components">
+        <div class="container">
+          <h2>3. 로봇의 구성 요소</h2>
+          <div class="grid cols-2" style="margin-top: 16px;">
+            <div class="card"><h3>기구부 (Mechanism)</h3><p>링크와 관절로 이루어진 몸체. 회전 관절(R)과 직동 관절(P)의 조합으로 자유도(DOF)가 정해집니다.</p></div>
+            <div class="card"><h3>액추에이터 (Actuator)</h3><p>전기 모터(BLDC, 서보)와 감속기(하모닉 드라이브, 유성기어), 유압·공압 실린더 등 힘을 만드는 장치입니다.</p></div>
+            <div class="card"><h3>센서 (Sensor)</h3><p>엔코더, IMU, 힘/토크 센서 같은 내부 센서와 카메라, LiDAR, 깊이 카메라, 촉각 센서 같은 외부 센서로 나뉩니다.</p></div>
+            <div class="card"><h3>제어기 (Controller)</h3><p>실시간으로 센서를 읽고 모터 명령을 계산하는 컴퓨터. 저수준 모터 드라이버와 고수준 계획용 컴퓨터로 계층화됩니다.</p></div>
+            <div class="card"><h3>엔드 이펙터 (End-effector)</h3><p>그리퍼, 흡착 패드, 용접 토치, 공구처럼 작업 대상과 직접 접촉하는 말단 장치입니다.</p></div>
+            <div class="card"><h3>소프트웨어</h3><p>ROS 2 같은 미들웨어 위에서 인지, 위치 추정, 경로 계획, 제어 모듈이 서로 메시지를 주고받습니다.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="types">
+        <div class="container">
+          <h2>4. 로봇의 분류</h2>
+          <div class="table-wrap">
+            <table class="simple">
+              <thead><tr><th>분류</th><th>특징</th><th>대표 예</th></tr></thead>
+              <tbody>
+                <tr><td>산업용 매니퓰레이터</td><td>고정된 베이스, 6축 수직 다관절 구조가 일반적. 높은 정밀도와 반복성</td><td>용접, 도장, 조립, 팔레타이징</td></tr>
+                <tr><td>협동 로봇 (Cobot)</td><td>힘 감지와 충돌 감지로 사람 곁에서 안전 펜스 없이 작업</td><td>머신 텐딩, 검사, 소량 조립</td></tr>
+                <tr><td>이동 로봇 (AMR/AGV)</td><td>바퀴나 궤도로 이동하며 SLAM으로 위치 추정</td><td>물류창고 운송, 서빙, 청소</td></tr>
+                <tr><td>보행 로봇</td><td>사족·이족 보행으로 계단과 험지 주행</td><td>사족 보행 점검 로봇, 휴머노이드</td></tr>
+                <tr><td>항공·수중 로봇</td><td>3차원 공간 이동, 동역학 제어가 핵심</td><td>드론 점검, ROV, AUV</td></tr>
+                <tr><td>의료·서비스 로봇</td><td>사람과 밀접하게 상호작용, 높은 안전 기준</td><td>수술 로봇, 재활 로봇, 안내 로봇</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="kinematics">
+        <div class="container">
+          <h2>5. 기구학 (Kinematics)</h2>
+          <p>기구학은 힘을 고려하지 않고 <b>관절 각도와 말단 위치·자세 사이의 기하학적 관계</b>를 다룹니다.</p>
+          <ul>
+            <li><b>동차 변환 행렬</b>: 회전 R(3×3)과 이동 p(3×1)를 4×4 행렬 하나로 묶어 좌표계 사이의 관계를 표현합니다.</li>
+            <li><b>DH 파라미터</b>: 각 링크를 (θ, d, a, α) 네 값으로 표현하는 표준 규약입니다.</li>
+            <li><b>순기구학 (FK)</b>: 관절 각도 → 말단 자세. 변환 행렬을 차례로 곱하면 됩니다.</li>
+            <li><b>역기구학 (IK)</b>: 원하는 말단 자세 → 관절 각도. 해가 여러 개이거나 없을 수 있어 해석적 해법이나 수치 반복법을 씁니다.</li>
+            <li><b>자코비안 J(q)</b>: 관절 속도와 말단 속도를 잇는 행렬(ẋ = J q̇). 행렬식이 0이 되는 자세를 <b>특이점</b>이라 부릅니다.</li>
+          </ul>
+          <div class="formula">T<sub>i</sub> = Rot<sub>z</sub>(θ<sub>i</sub>) · Trans<sub>z</sub>(d<sub>i</sub>) · Trans<sub>x</sub>(a<sub>i</sub>) · Rot<sub>x</sub>(α<sub>i</sub>)　　T<sub>0→6</sub> = T<sub>1</sub>T<sub>2</sub>T<sub>3</sub>T<sub>4</sub>T<sub>5</sub>T<sub>6</sub></div>
+          <p style="margin-top: 14px;">👉 <a href="manipulator.html">6축 매니퓰레이터 시뮬레이션</a>에서 FK와 IK를 직접 비교해 볼 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section id="dynamics">
+        <div class="container">
+          <h2>6. 동역학 (Dynamics)</h2>
+          <p>동역학은 관절 토크와 운동 사이의 관계를 다룹니다. 로봇팔의 운동방정식은 일반적으로 다음과 같이 씁니다.</p>
+          <div class="formula">M(q)q̈ + C(q, q̇)q̇ + g(q) = τ</div>
+          <p style="margin-top: 14px;">M은 관성 행렬, C는 코리올리·원심력 항, g는 중력 항, τ는 관절 토크입니다. 뉴턴–오일러 방법이나 라그랑주 방법으로 유도하며, 실제 계산에는 RNEA, ABA 같은 효율적인 재귀 알고리즘을 씁니다.</p>
+          <p>보행 로봇에서는 지면과의 접촉이 핵심입니다. <b>ZMP(Zero Moment Point)</b>가 발바닥이 만드는 지지 다각형 안에 있어야 발이 뒤집히지 않고 안정적으로 걸을 수 있습니다. 👉 <a href="humanoid.html">휴머노이드 시뮬레이션</a>에서 확인해 보세요.</p>
+        </div>
+      </section>
+
+      <section id="control">
+        <div class="container">
+          <h2>7. 제어 (Control)</h2>
+          <div class="grid cols-2" style="margin-top: 16px;">
+            <div class="card"><h3>PID 제어</h3><p>오차의 비례·적분·미분 항으로 모터를 제어하는 가장 기본적인 방법. 대부분의 관절 서보 루프에 쓰입니다.</p></div>
+            <div class="card"><h3>계산 토크 제어</h3><p>동역학 모델로 비선형 항을 상쇄해 각 관절을 선형 시스템처럼 다룹니다.</p></div>
+            <div class="card"><h3>임피던스·힘 제어</h3><p>위치 대신 ‘얼마나 부드럽게 반응할지’를 제어해 접촉 작업과 인간–로봇 협업에 쓰입니다.</p></div>
+            <div class="card"><h3>모델 예측 제어 (MPC)</h3><p>짧은 미래 구간을 최적화 문제로 풀어 제약 조건을 지키며 최적 입력을 계산합니다. 보행 로봇에서 널리 쓰입니다.</p></div>
+            <div class="card"><h3>전신 제어 (WBC)</h3><p>휴머노이드처럼 자유도가 많은 로봇에서 균형, 손 위치, 시선 같은 여러 작업을 우선순위에 따라 동시에 만족시킵니다.</p></div>
+            <div class="card"><h3>학습 기반 제어</h3><p>시뮬레이션에서 강화학습으로 정책을 학습한 뒤 실제 로봇에 옮기는 Sim-to-Real 방식이 보행 분야에서 큰 성과를 내고 있습니다.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="perception">
+        <div class="container">
+          <h2>8. 인지와 계획 (Perception &amp; Planning)</h2>
+          <ul>
+            <li><b>상태 추정</b>: 칼만 필터, 파티클 필터로 노이즈가 섞인 센서 값에서 로봇의 위치와 속도를 추정합니다.</li>
+            <li><b>SLAM</b>: 지도를 만들면서 동시에 그 지도 안에서 자기 위치를 추정합니다. LiDAR SLAM과 Visual SLAM이 대표적입니다.</li>
+            <li><b>물체 인식·자세 추정</b>: 딥러닝 기반 검출과 분할로 잡을 물체의 위치와 방향을 찾습니다.</li>
+            <li><b>경로 계획</b>: A*, Dijkstra 같은 그래프 탐색과 RRT, PRM 같은 샘플링 기반 방법으로 충돌 없는 경로를 찾습니다.</li>
+            <li><b>궤적 최적화</b>: 경로에 시간 정보를 입혀 속도·가속도 제한 안에서 부드러운 움직임을 만듭니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="ai" style="border-bottom: none;">
+        <div class="container">
+          <h2>9. AI와 로봇의 만남</h2>
+          <p>최근 로봇공학의 가장 큰 흐름은 <b>Embodied AI</b>, 즉 물리 세계에서 행동하는 인공지능입니다.</p>
+          <ul>
+            <li><b>모방 학습</b>: 사람의 원격 조종 시연 데이터로 행동 정책을 학습합니다 (예: Diffusion Policy).</li>
+            <li><b>VLA(Vision-Language-Action) 모델</b>: 이미지와 자연어 명령을 받아 로봇 행동을 직접 출력하는 대형 모델입니다.</li>
+            <li><b>대규모 로봇 데이터셋</b>: 여러 기관의 다양한 로봇 데이터를 모아 범용 정책을 학습하려는 시도가 이어지고 있습니다.</li>
+            <li><b>대규모 병렬 시뮬레이션</b>: GPU에서 수천 개의 로봇을 동시에 시뮬레이션해 강화학습 시간을 크게 단축합니다.</li>
+          </ul>
+          <p>관련 논문과 도구는 <a href="resources.html">Resources</a> 페이지에 정리해 두었습니다.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

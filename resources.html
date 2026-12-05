@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources · RoboLab</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="resources">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Resources</span>
+        <h1>로봇공학 연구 자료</h1>
+        <p>로봇공학을 공부하고 연구할 때 출발점이 되는 교재, 시뮬레이터, 오픈소스 라이브러리, 핵심 논문, 학회를 모았습니다. 분류를 고르거나 키워드로 검색하세요.</p>
+      </div>
+    </div>
+
+    <section style="padding-top: 32px;">
+      <div class="container">
+        <div class="filter-bar">
+          <input id="res-search" type="search" placeholder="검색: 예) 보행, IK, 강화학습, MuJoCo" aria-label="자료 검색" />
+        </div>
+        <div class="filter-bar" id="res-chips"></div>
+        <p class="note" id="res-count"></p>
+        <div class="grid cols-2" id="res-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/site.js"></script>
+  <script src="assets/resources.js"></script>
+</body>
+</html>

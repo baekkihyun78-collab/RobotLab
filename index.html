@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboLab · 로봇공학 학습과 시뮬레이션</title>
+  <meta name="description" content="로봇공학 개요, 연구 자료, 웹 기반 6축 매니퓰레이터와 휴머노이드 시뮬레이션을 제공하는 학습 사이트" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="about">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Learn · Explore · Simulate</span>
+        <h1>로봇을 이해하는 가장 직관적인 방법,<br />직접 움직여 보는 것</h1>
+        <p>RoboLab은 로봇공학의 기초 개념부터 연구 자료, 브라우저에서 바로 돌려볼 수 있는 시뮬레이션까지 한곳에 모은 학습용 웹사이트입니다. 설치 없이 6축 로봇팔과 이족 보행 휴머노이드를 조작해 보세요.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="manipulator.html">6축 로봇팔 시뮬레이션 →</a>
+          <a class="btn" href="robotics.html">로봇공학 개요 읽기</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">이 사이트에서 할 수 있는 것</h2>
+        <p class="section-lead">메뉴는 다섯 개로 구성되어 있습니다. 개념을 읽고, 자료를 찾고, 시뮬레이션으로 확인하는 흐름을 따라가 보세요.</p>
+        <div class="grid cols-2">
+          <a class="card" href="robotics.html">
+            <div class="num">02 · ROBOTICS</div>
+            <h3>로봇공학 개요</h3>
+            <p>로봇의 정의와 역사, 구성 요소, 기구학·동역학·제어·인지 등 핵심 개념을 한 페이지에 정리했습니다.</p>
+          </a>
+          <a class="card" href="resources.html">
+            <div class="num">03 · RESOURCES</div>
+            <h3>연구 자료</h3>
+            <p>무료 교재와 강의, 시뮬레이터와 오픈소스 라이브러리, 학회·저널, 핵심 논문을 분야별로 골라 볼 수 있습니다.</p>
+          </a>
+          <a class="card" href="manipulator.html">
+            <div class="num">04 · MANIPULATOR</div>
+            <h3>6축 로봇 매니퓰레이터</h3>
+            <p>DH 파라미터 기반 순기구학(FK)과 수치 역기구학(IK)으로 산업용 6축 로봇팔을 직접 조작합니다.</p>
+          </a>
+          <a class="card" href="humanoid.html">
+            <div class="num">05 · HUMANOID</div>
+            <h3>휴머노이드 보행</h3>
+            <p>보행 패턴 생성, 다리 역기구학, 무게중심(COM)과 ZMP 안정성을 실시간으로 시각화합니다.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="container">
+        <h2 class="section-title">누구를 위한 사이트인가요?</h2>
+        <div class="grid cols-3" style="margin-top: 20px;">
+          <div class="card"><h3>🎓 학생</h3><p>수업에서 배운 좌표 변환과 기구학이 실제로 어떻게 움직이는지 눈으로 확인하고 싶은 분</p></div>
+          <div class="card"><h3>🔬 연구자</h3><p>새 분야에 들어가며 교재, 시뮬레이터, 핵심 논문의 출발점이 필요한 분</p></div>
+          <div class="card"><h3>🛠️ 개발자·메이커</h3><p>로봇팔이나 보행 로봇 제어 알고리즘을 웹에서 빠르게 프로토타이핑해 보고 싶은 분</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">기술 구성</h2>
+        <p class="section-lead">모든 시뮬레이션은 브라우저에서 실행되는 정적 웹페이지이며 Vercel로 배포됩니다.</p>
+        <div class="grid cols-3">
+          <div class="card"><h3>Three.js</h3><p>WebGL 기반 3D 렌더링으로 로봇 모델과 궤적을 그립니다.</p></div>
+          <div class="card"><h3>자체 구현 기구학</h3><p>DH 변환, 수치 자코비안, 감쇠 최소제곱(DLS) IK, 2링크 해석적 IK를 직접 구현했습니다.</p></div>
+          <div class="card"><h3>Vercel</h3><p>빌드 단계가 없는 정적 사이트라 GitHub에 올리기만 하면 자동으로 배포됩니다.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>휴머노이드 보행 시뮬레이션 · RoboLab</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-page="humanoid">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-hero" style="padding: 36px 0 24px;">
+      <div class="container">
+        <span class="eyebrow">Simulation 02</span>
+        <h1>휴머노이드 보행 시뮬레이션</h1>
+        <p>골반과 발의 궤적으로 보행 패턴을 만들고, 해석적 다리 역기구학으로 관절 각도를 계산합니다. 각 몸체의 질량으로 <b>무게중심(COM)</b>을 구하고, 카트–테이블 모델로 <b>ZMP</b>를 추정해 지지 다각형 안에 있는지 실시간으로 확인합니다.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="sim-layout">
+        <div>
+          <div class="sim-view" id="view">
+            <div class="sim-overlay" id="overlay">로딩 중…</div>
+          </div>
+          <div class="panel-box" style="margin-top: 12px;">
+            <h3>좌우 방향(Z) COM · ZMP 궤적</h3>
+            <canvas class="plot" id="plot"></canvas>
+            <div class="legend" style="margin-top: 8px;">
+              <span><i style="background:#f5b400"></i>COM</span>
+              <span><i style="background:#3ddc84"></i>ZMP</span>
+              <span><i style="background:rgba(63,182,255,.35); border-radius:2px"></i>왼발/오른발 영역</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sim-panel">
+          <div class="panel-box">
+            <div class="tabs">
+              <button class="btn primary" data-mode="walk">걷기</button>
+              <button class="btn" data-mode="squat">스쿼트</button>
+              <button class="btn" data-mode="shift">체중 이동</button>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h3>보행 파라미터</h3>
+            <div id="params"></div>
+            <div class="btn-row" style="margin-top: 12px;">
+              <button class="btn" id="btn-pause">⏸ 일시정지</button>
+              <button class="btn" id="btn-rec">권장 흔들림 적용</button>
+              <button class="btn" id="btn-reset">초기화</button>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h3>안정성 <span id="stab" class="status ok">안정</span></h3>
+            <pre class="readout" id="readout"></pre>
+            <div class="legend" style="margin-top: 10px;">
+              <span><i style="background:#f5b400"></i>COM 투영</span>
+              <span><i style="background:#3ddc84"></i>ZMP</span>
+              <span><i style="background:#3fb6ff"></i>지지 다각형</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section style="padding-top: 0;">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>보행 패턴 생성</h3>
+            <p>한 스텝은 <b>양발 지지기</b>와 <b>한발 지지기</b>로 나뉩니다. 지지발은 바닥에 고정되고, 흔들리는 발(swing foot)은 사이클로이드 곡선으로 앞으로 이동하며, 골반은 일정한 속도로 전진하면서 지지발 쪽으로 좌우로 흔들립니다.</p>
+          </div>
+          <div class="card">
+            <h3>다리 역기구학</h3>
+            <p>고관절과 발목 사이의 벡터로 고관절 롤(roll)을 먼저 구하고, 다리 평면 안에서 코사인 법칙으로 무릎과 고관절 피치를 구합니다. 발목은 발바닥이 지면과 평행하도록 ankle = knee − hip 으로 보상합니다.</p>
+          </div>
+          <div class="card">
+            <h3>ZMP (Zero Moment Point)</h3>
+            <p>카트–테이블(선형 역진자) 모델에서 ZMP = COM − (h/g)·COM̈ 입니다. ZMP가 지지 다각형(바닥에 닿은 발들의 볼록 껍질) 밖으로 나가면 로봇이 발 가장자리를 축으로 넘어지기 시작합니다.</p>
+          </div>
+          <div class="card">
+            <h3>직접 실험해 보기</h3>
+            <p>스텝 시간을 줄이면(빨리 걸으면) 같은 흔들림에서도 ZMP가 크게 출렁입니다. ‘권장 흔들림 적용’은 LIPM 근사로 ZMP가 발 중앙에 오는 흔들림 크기를 계산합니다. 양발 지지 비율을 0으로 두면 스텝 전환 순간 ZMP가 어떻게 되는지도 확인해 보세요.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/site.js"></script>
+  <script type="module" src="assets/humanoid.js"></script>
+</body>
+</html>
